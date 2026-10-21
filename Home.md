@@ -6,8 +6,6 @@
 
 **tunetape** is a small audio player that runs in your terminal. Paste a YouTube, Spotify or KHInsider link, press Enter, and it plays through [mpv](https://mpv.io/) behind a btop-style interface: live audio levels, stream stats, a queue, and controls you can press or click. Nothing is downloaded or stored: it streams, remembers what you played, and gets out of the way.
 
-> **Heads-up:** these pages describe the new interface from [pull request #6](https://github.com/oauramos/tunetape/pull/6), which ships with the next release. tunetape 0.8.1 and earlier still have the original interface.
-
 This wiki is the long-form companion to the [README](https://github.com/oauramos/tunetape#readme). The README gets you installed in one command; the pages here explain everything else.
 
 ## Quick start
