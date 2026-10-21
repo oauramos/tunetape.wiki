@@ -28,7 +28,13 @@ Yes, it is a plain terminal app. Audio comes out of the machine that runs tuneta
 `~/.local/share/tunetape/` on macOS and Linux, `%LOCALAPPDATA%\tunetape\` on Windows. See [Settings](Settings#where-your-data-lives).
 
 **How do I change the colors?**
-Settings → Accent color. Eight colors, applied to the whole interface. See [Settings](Settings#2-accent-color).
+Settings → Theme. More than twenty themes, previewed live as you move through the list; `ctrl+p` → **Theme** works from any screen too. See [Settings](Settings#2-theme).
+
+**Can I use the mouse?**
+Yes. Every button can be clicked, the wheel sets the volume in the player (and scrolls lists), a click on the progress bar seeks, and a click on the volume gauge sets the volume. The keyboard does everything too.
+
+**What are the graphs in the player?**
+The **level** panel shows the left and right audio levels in dB as you hear them, with a graph of the loudness over the last seconds. The **stream** panel graphs the download speed: a burst at the start of a track, then flat once it is cached. See [Usage and Controls](Usage-and-Controls#player).
 
 **Playback starts but sits at 0:00. What now?**
 YouTube changed something again. See [Troubleshooting](Troubleshooting#a-track-loads-but-the-timer-stays-at-000) for the one-line workaround.
@@ -37,7 +43,7 @@ YouTube changed something again. See [Troubleshooting](Troubleshooting#a-track-l
 `brew upgrade tunetape` on macOS; re-run the `pip install` command with `-U` elsewhere; re-run the install script if you used it. See [Installation](Installation#upgrading).
 
 **Why a tuna?**
-Because it is a *tune*tape. The mascot is a tuna carrying a cassette, drawn in ASCII on the welcome screen.
+Because it is a *tune*tape. The mascot is a tuna carrying a cassette, drawn in ASCII on the welcome screen (and as pixel art when the terminal is small).
 
 **Is it free?**
 Yes. MIT licensed. See the [LICENSE](https://github.com/oauramos/tunetape/blob/main/LICENSE).

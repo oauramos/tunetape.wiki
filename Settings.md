@@ -1,6 +1,6 @@
 # Settings
 
-Press **4** on the main menu. Every option here is a single keypress.
+Press **4** on the welcome screen. Press a row's number, or move with the arrows and press Enter; the line under the list explains the highlighted option.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/wiki/oauramos/tunetape/images/settings.png" alt="Settings screen" width="760">
@@ -10,15 +10,17 @@ Press **4** on the main menu. Every option here is a single keypress.
 
 **Default: on.** Evens out loudness across tracks and sources, so a quiet KHInsider rip and a loud YouTube upload sit at a similar level. It is mpv's built-in `dynaudnorm` FFmpeg filter, applied live to the stream; nothing is re-encoded. Press `1` to toggle it. The change applies to the next track you play.
 
-## 2. Accent color
+## 2. Theme
 
-Press `2` to open the picker. The whole interface (the cassette, buttons, progress bar, meter) takes the color you choose, and the cassette redraws immediately so you can preview it.
+Press `2` to open the theme picker. Each theme has a swatch of its main colors, and the whole interface recolors as you move through the list, so you see the theme before you pick it. Enter keeps the theme you're on; `esc` (or `b`) puts the old one back.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/oauramos/tunetape/images/colors.png" alt="Accent color picker" width="760">
+  <img src="https://raw.githubusercontent.com/wiki/oauramos/tunetape/images/themes.png" alt="Theme picker previewing gruvbox" width="760">
 </p>
 
-Available colors: `cyan` (default), `bright_cyan`, `green`, `yellow`, `magenta`, `bright_magenta`, `blue`, `red`. How each one looks depends on your terminal's color theme.
+Available themes: `tunetape` (the default, cyan and pink on navy), `textual-dark`, `textual-light`, `nord`, `gruvbox`, `catppuccin-mocha`, `catppuccin-latte`, `catppuccin-frappe`, `catppuccin-macchiato`, `dracula`, `tokyo-night`, `monokai`, `flexoki`, `solarized-light`, `solarized-dark`, `rose-pine`, `rose-pine-moon`, `rose-pine-dawn`, `atom-one-dark`, `atom-one-light`, `ansi-dark` and `ansi-light`. The two `ansi` themes use your terminal's own palette.
+
+You can also change the theme from any screen with the command palette: press `ctrl+p` and pick **Theme**. Whatever theme is active when you quit is saved.
 
 ## 3. AI discovery
 
@@ -27,6 +29,8 @@ Press `3` to open the AI settings: provider, API key, model, endpoint and auth m
 ## Remembered volume
 
 Not a switch, but worth knowing: whatever volume you leave the player at is saved when the track ends or you go back, and restored on the next launch. Inside a playlist the volume carries over from track to track. The range is 0% to 130%.
+
+Older versions had an `accent_color` setting instead of themes. It is simply ignored now; you start on the `tunetape` theme.
 
 ## Where your data lives
 
@@ -37,7 +41,7 @@ tunetape keeps its state outside the install location, so it survives upgrades a
 | macOS / Linux | `~/.local/share/tunetape/` (honors `$XDG_DATA_HOME` when it is set to an absolute path) |
 | Windows | `%LOCALAPPDATA%\tunetape\` (usually `C:\Users\you\AppData\Local\tunetape\`) |
 
-The exact path for your machine is printed on the **Debug / Logs** screen (`d` on the main menu).
+The exact path for your machine is printed on the **Debug / Logs** screen (`d` on the welcome screen).
 
 Two files live there:
 
@@ -53,7 +57,7 @@ Both are plain JSON, written atomically, and a missing or corrupt file just fall
 | Key | Default | Meaning |
 |-----|---------|---------|
 | `normalize_volume` | `true` | Volume normalization on/off |
-| `accent_color` | `"cyan"` | Interface accent color |
+| `theme` | `"tunetape"` | Interface theme (any name from the list above; unknown names fall back to `tunetape`) |
 | `volume` | `100` | Last playback volume, in percent |
 | `ai_api_key` | `""` | API key for Discover (blank means "use the environment variable") |
 | `ai_provider` | `""` | `"anthropic"` (default when blank) or `"openai"` |

@@ -1,6 +1,6 @@
 # AI Discovery
 
-**Discover** (menu key `3`) lets you describe what you want to hear in plain words and get back a list of real songs to play. Type *"calm piano for focus"* or *"90s hip hop classics"*, pick a number, and the song streams from YouTube like any other track.
+**Discover** (menu key `3`) lets you describe what you want to hear in plain words and get back a list of real songs to play. Type *"calm piano for focus"* or *"90s hip hop classics"*, pick a song from the list, and it streams from YouTube like any other track.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/wiki/oauramos/tunetape/images/discover.png" alt="AI suggestions for 'upbeat 80s synthwave'" width="760">
@@ -11,9 +11,9 @@ The feature is **off until you add an API key**. tunetape ships no key and makes
 ## Setup in two minutes
 
 1. Get a key. For the default provider that is an [Anthropic API key](https://console.anthropic.com).
-2. Open **Settings → 3. AI discovery** and press `2` to paste the key. It is stored in your local `config.json` and never shown in full on screen.
-3. Press `t` to **Test connection**. A green ✓ means you are set.
-4. Back on the main menu, press `3` and type a request.
+2. Open **Settings → 3. AI discovery** and press `2`: a small box opens to paste the key into (it is hidden as you paste). It is stored in your local `config.json` and only its last four characters are ever shown.
+3. Press `t` to **Test connection**. The loading box ends with a green **✓ Connected** and the model that answered, and a notification repeats the result when you're back on the settings.
+4. Back on the welcome screen, press `3` and type a request.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/wiki/oauramos/tunetape/images/ai-settings.png" alt="AI discovery settings" width="760">
@@ -26,12 +26,14 @@ If you would rather not save the key, leave the field blank and export `ANTHROPI
 | Setting | Key | What it does |
 |---------|:---:|--------------|
 | **Provider** | `1` | Flips between `anthropic` (Anthropic Messages API) and `openai` (any `/v1/chat/completions` endpoint: OpenAI, Ollama, LM Studio, vLLM, gateways) |
-| **API key** | `2` | The key sent with each request. Blank falls back to the environment variable for the provider |
-| **Model** | `3` | Any model id the provider accepts. Blank resets to the default |
-| **Endpoint** | `4` | Base URL. tunetape POSTs to `<base>/v1/messages` (anthropic) or `<base>/v1/chat/completions` (openai). Blank resets to the default |
+| **API key** | `2` | The key sent with each request. Submitting the box empty keeps the current key; with no key saved, the environment variable for the provider is used |
+| **Model** | `3` | Any model id the provider accepts. The box opens with the current one; clear it to reset to the default |
+| **Endpoint** | `4` | Base URL. tunetape POSTs to `<base>/v1/messages` (anthropic) or `<base>/v1/chat/completions` (openai). Clear it to reset to the default |
 | **Auth** | `5` | Anthropic only: send the key as `x-api-key` (the official API) or as a `Bearer` token (many proxies and OAuth gateways). The openai provider always uses Bearer |
 | **Clear saved key** | `c` | Forget the stored key |
 | **Test connection** | `t` | One tiny request to confirm key, model and endpoint work together |
+
+Press a row's key, or move with the arrows and press Enter. In the text boxes, Enter saves and `esc` cancels.
 
 ### Defaults
 

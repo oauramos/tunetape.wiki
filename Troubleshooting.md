@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Start with the **Debug / Logs** screen (`d` on the main menu). It tells you whether `mpv` and `yt-dlp` were found, where your data lives, and what happened this session, including mpv's own output when a stream fails to open.
+Start with the **Debug / Logs** screen (`d` on the welcome screen). It tells you whether `mpv` and `yt-dlp` were found, where your data lives, and what happened this session, including mpv's own output when a stream fails to open.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/wiki/oauramos/tunetape/images/debug.png" alt="Debug / Logs screen" width="760">
@@ -8,7 +8,7 @@ Start with the **Debug / Logs** screen (`d` on the main menu). It tells you whet
 
 ## A track loads but the timer stays at 0:00
 
-YouTube periodically changes which of its player clients hand out stream URLs that `mpv` can read. tunetape asks `yt-dlp` for a client that works (`web_embedded`, then `tv_embedded`, then `android_vr`), but if YouTube shifts again you can point it at a different one without waiting for a release:
+YouTube periodically changes which of its player clients hand out stream URLs that `mpv` can read. tunetape asks `yt-dlp` for clients that work (`visionos`, then `web_embedded`), but if YouTube shifts again you can point it at a different one without waiting for a release:
 
 ```bash
 TUNETAPE_YTDLP_CLIENT=tv_embedded tunetape
@@ -48,7 +48,7 @@ The link did not match any supported shape. See **[Sources](Sources)** for the e
 
 ## The terminal looks broken after tunetape exits
 
-tunetape restores the terminal on its way out, including on Ctrl+C. If a crash ever leaves the cursor hidden or keys not echoing, run:
+tunetape restores the terminal on its way out, including on Ctrl+C. If a crash ever leaves the cursor hidden, keys not echoing, or mouse movements printing strange characters, run:
 
 ```bash
 reset
@@ -58,9 +58,18 @@ reset
 
 Use **Windows Terminal** (or any console with VT support) rather than the legacy `cmd.exe` window. The UI relies on Unicode box drawing and 24-bit color.
 
+The level and download graphs in the player are drawn with Unicode braille characters (`⣀⣤⣶⣿`). If they show up as boxes or question marks on any OS, switch your terminal to a font that includes them.
+
 ## Sound is too loud or too quiet between tracks
 
-Turn on **Volume normalization** in Settings (it is on by default). Volume itself goes up to 130% inside the player with `↑` or `+`, and the level you set is remembered.
+Turn on **Volume normalization** in Settings (it is on by default). Volume itself goes up to 130% inside the player with `↑`, `+` or the mouse wheel, and the level you set is remembered.
+
+## The level meter stays empty
+
+The player's level panel reads a measuring filter that mpv runs on the audio. Two things leave it flat:
+
+- **Paused:** the bars sit at −∞ until you press `space`.
+- **mpv couldn't start with its audio filters:** tunetape then retries once without any filters, so the music still plays, but with no level meter and no normalization. The Debug screen shows what mpv reported.
 
 ## AI discovery says it is unavailable
 
