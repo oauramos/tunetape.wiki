@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Installation](Installation)
 - [Usage and Controls](Usage-and-Controls)
+- [Command Line and AI Agents](Command-Line-and-AI-Agents)
 - [Sources](Sources)
 - [AI Discovery](AI-Discovery)
 - [Settings](Settings)

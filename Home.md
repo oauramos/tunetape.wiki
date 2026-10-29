@@ -23,6 +23,7 @@ This wiki is the long-form companion to the [README](https://github.com/oauramos
 |------|--------------------|
 | **[Installation](Installation)** | Every install method (Homebrew, winget/scoop, apt, install script, from source, `uv`/`pipx`), upgrading and uninstalling |
 | **[Usage and Controls](Usage-and-Controls)** | A tour of each screen with screenshots, the keys and the mouse |
+| **[Command Line and AI Agents](Command-Line-and-AI-Agents)** | `tunetape play <link>` and friends, the background daemon, and connecting Claude or any MCP client (press `m` on the menu) |
 | **[Sources](Sources)** | Which YouTube, Spotify and KHInsider links work, and how each one is streamed |
 | **[AI Discovery](AI-Discovery)** | Setting up the Discover feature with Anthropic, OpenAI-compatible endpoints or a local model |
 | **[Settings](Settings)** | Volume normalization, themes, remembered volume, and where your data lives |

@@ -30,10 +30,11 @@ Press a key (no Enter needed), click a button, or move between the buttons with 
 
 | Key | Action |
 |:---:|--------|
-| `1` | **Play**: paste a YouTube, Spotify or KHInsider link |
+| `1` | **Play**: paste a link (YouTube, Spotify, KHInsider, an audio URL, a file) or a few words to search |
 | `2` | **History**: the Recently played list |
 | `3` | **Discover**: describe a vibe and let an AI suggest songs |
 | `4` | **Settings** |
+| `m` | **MCP**: connect an AI agent (see **[Command Line and AI Agents](Command-Line-and-AI-Agents)**) |
 | `d` | Debug / Logs for this session |
 | `h` | Help: the full key reference |
 | `q` | Quit |
